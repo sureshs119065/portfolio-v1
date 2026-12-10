@@ -1,0 +1,12 @@
+# Test before deploying to Vercel
+- `npm ci && npm run build && npm run preview`: no errors in the console.
+- 360px, 390px, tablet, desktop: no overlap; bottom tabs scroll; safe area on iPhone.
+- Every section, both galleries, viewer (zoom, pan, swipe, arrows, Esc).
+- Keyboard only: tabs, dock, panel close, viewer.
+- Reduce motion on, 2D view and back, WebGL disabled.
+- Slow 3G: loader percentage advances and finishes.
+- Rendering pauses when the tab is hidden or the viewer is open, then resumes.
+- Resume PDF, email, WhatsApp links; add your LinkedIn URL in data.js.
+- Design file names are spelled right (case matters on Vercel).
+- After the first deploy: add canonical, og:url and og:image with the real domain.
+- Vercel: framework Vite, output `dist`.

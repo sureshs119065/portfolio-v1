@@ -1,0 +1,16 @@
+.viewswitch { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 25; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #0B1020; border: 2px solid #FF5A36; box-shadow: 0 0 22px rgba(255,90,54,.45); }
+.viewswitch button { border: 0; border-radius: 999px; padding: 7px 20px; background: none; color: #F5F1E8; font: 700 15px 'Space Grotesk', system-ui, sans-serif; }
+.viewswitch button[aria-pressed="true"] { background: #FF5A36; color: #0B1020; }
+
+/* 3D view: section menu sits on its own row under the switch */
+@media (min-width: 701px) {
+  .topbar { justify-content: flex-end; min-height: 66px; }
+  .topbar .menu { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); }
+  #root:has(.panel) .topbar .menu { left: calc(50% - 210px); max-width: calc(100% - 444px); }
+}
+
+/* 2D view: leave room for the switch above the section links */
+main.cv nav { padding-top: 66px; }
+main.cv section { scroll-margin-top: 118px; }
+main.cv h2 { top: 140px; }
+@media (max-width: 760px) { main.cv h2 { top: auto; } }

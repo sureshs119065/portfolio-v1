@@ -15,3 +15,8 @@ main.cv nav { padding-top: 66px; }
 main.cv section { scroll-margin-top: 118px; }
 main.cv h2 { top: 140px; }
 @media (max-width: 760px) { main.cv h2 { top: auto; } }
+
+/* phones: readable landmark names that wrap instead of overlapping */
+@media (max-width: 700px) {
+  div.lm-label { width: max-content; max-width: 104px; white-space: normal; text-align: center; line-height: 1.25; font-size: 13px; font-weight: 600; padding: 4px 8px; background: #0B1020; }
+}

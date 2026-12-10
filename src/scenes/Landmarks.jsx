@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html, Shadow } from '@react-three/drei'
 import * as THREE from 'three'
-import { motion } from '../utils/device'
+import { isLight, motion } from '../utils/device'
 
 // Wraps one landmark: staggered rise-in, soft shadow, hover glow, click, name label.
 export function Landmark({ x, z = 0, index = 0, glow = '#3DDBD9', label, labelY = 0.6, onOpen, onHover, children }) {
@@ -60,7 +60,7 @@ export function Landmark({ x, z = 0, index = 0, glow = '#3DDBD9', label, labelY 
       <pointLight ref={light} position={[0, 0.3, 0.3]} color={glow} intensity={0} distance={1.2} />
       <group ref={body}>{children}</group>
       {shown && (
-        <Html position={[0, labelY, 0]} center distanceFactor={2} style={{ pointerEvents: 'none' }}>
+        <Html position={[0, labelY, 0]} center distanceFactor={isLight ? undefined : 2} /* phones: fixed, readable size */ style={{ pointerEvents: 'none' }}>
           <div className="lm-label">{label}</div>
         </Html>
       )}
